@@ -1,0 +1,336 @@
+
+> my-home@0.7.0 test
+> node --test
+
+TAP version 13
+# Subtest: binary roundtrip
+ok 1 - binary roundtrip
+  ---
+  duration_ms: 9.047152
+  type: 'test'
+  ...
+# Subtest: corrupt attachment rejected
+ok 2 - corrupt attachment rejected
+  ---
+  duration_ms: 4.399533
+  type: 'test'
+  ...
+# Subtest: corrupt manifest rejected
+ok 3 - corrupt manifest rejected
+  ---
+  duration_ms: 1.531033
+  type: 'test'
+  ...
+# Subtest: truncated rejected
+ok 4 - truncated rejected
+  ---
+  duration_ms: 2.239065
+  type: 'test'
+  ...
+# Subtest: duplicate IDs rejected
+ok 5 - duplicate IDs rejected
+  ---
+  duration_ms: 0.565282
+  type: 'test'
+  ...
+# Subtest: capture receiver role
+ok 6 - capture receiver role
+  ---
+  duration_ms: 0.327321
+  type: 'test'
+  ...
+# Subtest: distribution receiver role
+ok 7 - distribution receiver role
+  ---
+  duration_ms: 0.517001
+  type: 'test'
+  ...
+# Subtest: old revision preserved
+ok 8 - old revision preserved
+  ---
+  duration_ms: 0.551611
+  type: 'test'
+  ...
+# Subtest: divergent revisions conflict
+ok 9 - divergent revisions conflict
+  ---
+  duration_ms: 0.650317
+  type: 'test'
+  ...
+# Subtest: repeat import no changes
+ok 10 - repeat import no changes
+  ---
+  duration_ms: 1.635146
+  type: 'test'
+  ...
+# Subtest: deleted record not resurrected by older backup
+ok 11 - deleted record not resurrected by older backup
+  ---
+  duration_ms: 0.279982
+  type: 'test'
+  ...
+# Subtest: English card
+ok 12 - English card
+  ---
+  duration_ms: 2.099989
+  type: 'test'
+  ...
+# Subtest: Chinese card
+ok 13 - Chinese card
+  ---
+  duration_ms: 1.962167
+  type: 'test'
+  ...
+# Subtest: Arabic card
+ok 14 - Arabic card
+  ---
+  duration_ms: 0.286441
+  type: 'test'
+  ...
+# Subtest: duplicate China phone
+ok 15 - duplicate China phone
+  ---
+  duration_ms: 0.429552
+  type: 'test'
+  ...
+# Subtest: duplicate email
+ok 16 - duplicate email
+  ---
+  duration_ms: 0.163691
+  type: 'test'
+  ...
+# Subtest: vcard escapes newline
+ok 17 - vcard escapes newline
+  ---
+  duration_ms: 0.40808
+  type: 'test'
+  ...
+# Subtest: QR vcard parse
+ok 18 - QR vcard parse
+  ---
+  duration_ms: 0.412837
+  type: 'test'
+  ...
+# Subtest: older revision rejected
+ok 19 - older revision rejected
+  ---
+  duration_ms: 1.096874
+  type: 'test'
+  ...
+# Subtest: descendant accepted
+ok 20 - descendant accepted
+  ---
+  duration_ms: 0.216519
+  type: 'test'
+  ...
+# Subtest: parallel changes conflict
+ok 21 - parallel changes conflict
+  ---
+  duration_ms: 0.185603
+  type: 'test'
+  ...
+# Subtest: resolved revision descends from both
+ok 22 - resolved revision descends from both
+  ---
+  duration_ms: 0.209378
+  type: 'test'
+  ...
+# Subtest: deletion preserved
+ok 23 - deletion preserved
+  ---
+  duration_ms: 0.18986
+  type: 'test'
+  ...
+# Subtest: landed cost
+ok 24 - landed cost
+  ---
+  duration_ms: 0.250609
+  type: 'test'
+  ...
+# Subtest: no private project seed
+ok 25 - no private project seed
+  ---
+  duration_ms: 0.275535
+  type: 'test'
+  ...
+# Subtest: 23 stores
+ok 26 - 23 stores
+  ---
+  duration_ms: 0.138704
+  type: 'test'
+  ...
+# Subtest: invalid rate
+ok 27 - invalid rate
+  ---
+  duration_ms: 0.593634
+  type: 'test'
+  ...
+# Subtest: idempotence
+ok 28 - idempotence
+  ---
+  duration_ms: 0.440919
+  type: 'test'
+  ...
+# Subtest: BOQ total
+ok 29 - BOQ total
+  ---
+  duration_ms: 0.963057
+  type: 'test'
+  ...
+# Subtest: quote total
+ok 30 - quote total
+  ---
+  duration_ms: 0.157401
+  type: 'test'
+  ...
+# Subtest: invalid quantity
+ok 31 - invalid quantity
+  ---
+  duration_ms: 0.449581
+  type: 'test'
+  ...
+# Subtest: valid BOQ
+ok 32 - valid BOQ
+  ---
+  duration_ms: 0.228496
+  type: 'test'
+  ...
+# Subtest: invalid category
+ok 33 - invalid category
+  ---
+  duration_ms: 0.189619
+  type: 'test'
+  ...
+# Subtest: AED rate
+ok 34 - AED rate
+  ---
+  duration_ms: 0.220695
+  type: 'test'
+  ...
+# Subtest: allocation preserves cents
+ok 35 - allocation preserves cents
+  ---
+  duration_ms: 1.174759
+  type: 'test'
+  ...
+# Subtest: zero weight rejects nonzero cost
+ok 36 - zero weight rejects nonzero cost
+  ---
+  duration_ms: 0.249858
+  type: 'test'
+  ...
+# Subtest: landed and comparison
+ok 37 - landed and comparison
+  ---
+  duration_ms: 0.746228
+  type: 'test'
+  ...
+# Subtest: forecast avoids duplicate payment
+ok 38 - forecast avoids duplicate payment
+  ---
+  duration_ms: 0.391466
+  type: 'test'
+  ...
+# Subtest: room breakdown
+ok 39 - room breakdown
+  ---
+  duration_ms: 0.473086
+  type: 'test'
+  ...
+# Subtest: xlsx binary signature
+ok 40 - xlsx binary signature
+  ---
+  duration_ms: 1.471205
+  type: 'test'
+  ...
+# Subtest: reject invalid exchange currency
+ok 41 - reject invalid exchange currency
+  ---
+  duration_ms: 1.422263
+  type: 'test'
+  ...
+# Subtest: reject nonunit AED rate
+ok 42 - reject nonunit AED rate
+  ---
+  duration_ms: 0.289265
+  type: 'test'
+  ...
+# Subtest: reject zero quote rate
+ok 43 - reject zero quote rate
+  ---
+  duration_ms: 0.376084
+  type: 'test'
+  ...
+# Subtest: reject NaN allocation
+ok 44 - reject NaN allocation
+  ---
+  duration_ms: 0.214326
+  type: 'test'
+  ...
+# Subtest: dangling BOQ counted as unlinked
+ok 45 - dangling BOQ counted as unlinked
+  ---
+  duration_ms: 0.430804
+  type: 'test'
+  ...
+# Subtest: allocation preserves cents across 100 cases
+ok 46 - allocation preserves cents across 100 cases
+  ---
+  duration_ms: 1.142621
+  type: 'test'
+  ...
+# Subtest: service worker install and offline cache hit (mock APIs)
+ok 47 - service worker install and offline cache hit (mock APIs)
+  ---
+  duration_ms: 1.700723
+  type: 'test'
+  ...
+# Subtest: older blocked
+ok 48 - older blocked
+  ---
+  duration_ms: 0.590188
+  type: 'test'
+  ...
+# Subtest: new revision
+ok 49 - new revision
+  ---
+  duration_ms: 0.131594
+  type: 'test'
+  ...
+# Subtest: divergence review
+ok 50 - divergence review
+  ---
+  duration_ms: 0.08158
+  type: 'test'
+  ...
+# Subtest: capture cannot consolidate
+ok 51 - capture cannot consolidate
+  ---
+  duration_ms: 0.254004
+  type: 'test'
+  ...
+# Subtest: duplicate rejected
+ok 52 - duplicate rejected
+  ---
+  duration_ms: 0.160677
+  type: 'test'
+  ...
+# Subtest: new capture
+ok 53 - new capture
+  ---
+  duration_ms: 0.103562
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 206.196479
+
+Syntax checks passed.
+Scanner dependency install blocked: EAI_AGAIN registry.npmjs.org.
+Build gate rejects missing scanner assets (expected). GitHub Actions and device tests not run.

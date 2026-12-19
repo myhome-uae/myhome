@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {tables,revise} from './src/core.js';import {pack,unpack,plan} from './src/backup.js';
+const empty=()=>Object.fromEntries(tables.map(t=>[t,[]]));const row=revise(null,{id:'a',name:'test'},'phone');const sample=()=>{const d=empty();d.Suppliers.push(row);d.Attachments.push(revise(null,{id:'b',name:'photo',size:4,blob:new Blob([new Uint8Array([0,255,1,2])],{type:'image/png'})},'phone'));return d};
+test('binary roundtrip',async()=>{const p=await unpack(await pack(sample(),'full','capture','phone'));assert.deepEqual([...new Uint8Array(await p.records.Attachments[0].blob.arrayBuffer())],[0,255,1,2]);assert.equal(p.records.Attachments[0].blob.type,'image/png');});
+test('corrupt attachment rejected',async()=>{const b=await pack(sample(),'full','capture','phone');await assert.rejects(unpack(new Blob([b.slice(0,-1),new Uint8Array([9])])),/checksum/)});
+test('corrupt manifest rejected',async()=>{const b=await pack(sample(),'full','capture','phone');await assert.rejects(unpack(new Blob([b.slice(0,13),'X',b.slice(14)])),/checksum/)});
+test('truncated rejected',async()=>{const b=await pack(sample(),'full','capture','phone');await assert.rejects(unpack(b.slice(0,-1)))});
+test('duplicate IDs rejected',async()=>{const d=sample();d.Suppliers.push(row);await assert.rejects(pack(d,'full','capture','phone'),/Duplicate/)});
+test('capture receiver role',()=>assert.throws(()=>plan(empty(),{kind:'capture',records:sample()},'capture')));
+test('distribution receiver role',()=>assert.throws(()=>plan(empty(),{kind:'distribution',records:sample()},'master')));
+test('old revision preserved',()=>{const d=sample();d.Suppliers=[revise(row,{name:'new'},'ipad')];assert.equal(plan(d,{kind:'full',records:sample()},'master').counts.older,1)});
+test('divergent revisions conflict',()=>{const d=sample(),e=sample();e.Attachments=d.Attachments;d.Suppliers=[revise(row,{name:'new'},'ipad')];e.Suppliers=[revise(row,{name:'other'},'phone')];assert.equal(plan(d,{kind:'full',records:e},'master').counts.conflict,1)});
+test('repeat import no changes',()=>{const d=sample();assert.equal(plan(d,{kind:'full',records:d},'master').changes.length,0)});
+test('deleted record not resurrected by older backup',()=>{const d=sample();d.Suppliers=[revise(row,{deleted:true},'ipad')];assert.equal(plan(d,{kind:'full',records:sample()},'master').counts.older,1)});

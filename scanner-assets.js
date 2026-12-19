@@ -1,0 +1,1 @@
+self.SCANNER_ASSETS=[];

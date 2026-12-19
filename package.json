@@ -1,0 +1,15 @@
+{
+  "name": "my-home",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "prepare-scanner": "node prepare-scanner.mjs"
+  },
+  "dependencies": {
+    "tesseract.js": "6.0.1",
+    "tesseract.js-core": "6.0.0",
+    "jsqr": "1.4.0"
+  }
+}
